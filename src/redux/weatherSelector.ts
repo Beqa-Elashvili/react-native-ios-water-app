@@ -20,7 +20,6 @@ export const selectForecastDays = (state: RootState) =>
 export const selectDailyForecast = (state: RootState) =>
   state.weather.currentWeathers;
 
-// ---------------- HOURLY FORECAST ----------------
 export const selectHourlyForecast = (state: RootState) =>
   state.weather.TbilisiWeather?.forecast?.forecastday?.[0]?.hour ?? [];
 
@@ -33,11 +32,20 @@ export const selectCurrentFormat = (state: RootState) =>
 export const selectItemsToShow = (state: RootState) =>
   state.weather.itemsToShow;
 
-// ---------------- TIME & ZONE ----------------
+// ---------------- TIME & DATE ----------------
 export const selectTimeZone = (state: RootState) => state.weather.timeZone;
 
 export const selectCurrentTime = (state: RootState) =>
   state.weather.currentTime;
+
+// ✅ ADDED (IMPORTANT FOR YOUR CAROUSEL LOGIC)
+export const selectCurrentDay = (state: RootState) => state.weather.currentDay;
+
+export const selectFormattedStartDate = (state: RootState) =>
+  state.weather.formattedStartDate;
+
+export const selectFormattedEndDate = (state: RootState) =>
+  state.weather.formattedEndDate;
 
 // ---------------- VIDEO ----------------
 const getWeatherVideo = (type: string) => {
@@ -45,19 +53,24 @@ const getWeatherVideo = (type: string) => {
     case "Sunny":
     case "Partly cloudy":
       return "good";
+
     case "Cloudy":
     case "Patchy rain nearby":
       return "middle";
+
     case "Moderate rain":
     case "Moderate or heavy rain shower":
       return "bad";
+
     case "Mist":
     case "Overcast":
       return "mist";
+
     case "Blizzard":
     case "Light Snow":
     case "Moderate snow":
       return "high snow";
+
     default:
       return "good";
   }

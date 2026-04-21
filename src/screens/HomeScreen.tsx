@@ -20,6 +20,7 @@ import {
 import { AppDispatch, RootState } from "../redux/store";
 import { HomeWeather } from "../components/weather/HomeWeather";
 import { HourlyForecast } from "../components/weather/HourlyForecast";
+import { DailyForecast } from "../components/weather/DailyForecast";
 
 export default function HomeScreen() {
   const dispatch = useDispatch<AppDispatch>();
@@ -50,8 +51,10 @@ export default function HomeScreen() {
       />
 
       <HomeWeather />
+      <DailyForecast />
+
       <HourlyForecast />
-      <LinearGradient
+      {/* <LinearGradient
         colors={["transparent", "#436ab7", "rgba(37,99,235,0.6)"]}
         style={{
           position: "absolute",
@@ -62,7 +65,7 @@ export default function HomeScreen() {
           zIndex: 0,
         }}
         pointerEvents="none"
-      />
+      /> */}
 
       <FlatList
         renderItem={null}

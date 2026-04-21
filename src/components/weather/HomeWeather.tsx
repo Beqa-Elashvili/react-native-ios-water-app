@@ -45,7 +45,7 @@ export function HomeWeather() {
 
         {/* ICON */}
         <Image
-          source={{ uri: TbilisiWeather.current.condition.icon }}
+          source={{ uri: `https:${TbilisiWeather.current.condition.icon}` }}
           style={{ width: 80, height: 80 }}
           resizeMode="contain"
         />
