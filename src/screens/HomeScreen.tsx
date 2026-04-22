@@ -40,7 +40,6 @@ export default function HomeScreen() {
       player.play();
     },
   );
-  console.log(weather);
 
   return (
     <SafeAreaView className="flex-1 relative">
@@ -51,10 +50,10 @@ export default function HomeScreen() {
       />
 
       <HomeWeather />
-      <DailyForecast />
+      {/* <DailyForecast />
 
-      <HourlyForecast />
-      {/* <LinearGradient
+      <HourlyForecast /> */}
+      <LinearGradient
         colors={["transparent", "#436ab7", "rgba(37,99,235,0.6)"]}
         style={{
           position: "absolute",
@@ -65,9 +64,9 @@ export default function HomeScreen() {
           zIndex: 0,
         }}
         pointerEvents="none"
-      /> */}
+      />
 
-      <FlatList
+      {/* <FlatList
         renderItem={null}
         data={[]}
         keyExtractor={() => "main"}
@@ -79,8 +78,8 @@ export default function HomeScreen() {
           paddingHorizontal: 20,
         }}
         ListHeaderComponent={() => (
-          <>
-            <View className="items-center">
+          <> */}
+      {/* <View className="items-center">
               <View className="flex-row items-center">
                 <MousePointer2 size={22} fill={"#ffffff"} color="#fff" />
                 <AppText className="text-xl font-medium text-white ml-2">
@@ -97,10 +96,10 @@ export default function HomeScreen() {
                 Feels Like 11°
               </AppText>
               <AppText className="text-2xl text-white">H:15° L:8°</AppText>
-            </View>
+            </View> */}
 
-            {/* HOURLY FORECAST */}
-            <View className="mt-6 rounded-xl py-2 bg-blue-600/70 w-full">
+      {/* HOURLY FORECAST */}
+      {/* <View className="mt-6 rounded-xl py-2 bg-blue-600/70 w-full">
               <AppText className="p-2 text-lg text-white">
                 Partly cloudy conditions expected around 19:00. The lowest feels
                 like temperature will be 5° around 23:00.
@@ -132,10 +131,10 @@ export default function HomeScreen() {
                   </View>
                 )}
               />
-            </View>
+            </View> */}
 
-            {/* 10 DAY FORECAST */}
-            <View className="mt-6 rounded-xl p-4 bg-blue-600/70 ">
+      {/* 10 DAY FORECAST */}
+      {/* <View className="mt-6 rounded-xl p-4 bg-blue-600/70 ">
               <View className="flex-row gap-2 items-center">
                 <Calendar size={20} color={"#ffffff"} />
                 <AppText className="text-white/50 font-semibold">
@@ -188,10 +187,10 @@ export default function HomeScreen() {
                   </View>
                 )}
               />
-            </View>
-          </>
+            </View> */}
+      {/* </>
         )}
-      />
+      /> */}
     </SafeAreaView>
   );
 }

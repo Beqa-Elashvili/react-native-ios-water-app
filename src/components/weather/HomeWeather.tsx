@@ -1,11 +1,20 @@
 import React from "react";
-import { View, Text, Image } from "react-native";
+import { View, Text, Image, FlatList } from "react-native";
 import { useSelector } from "react-redux";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { RootState } from "../../redux/store";
 import { GetCurrentTime } from "../../hooks/getCurrentTime";
+import AppText from "../apptext";
 
-// lucide-react-native icons
-import { Thermometer, Wind, Droplets, Cloud } from "lucide-react-native";
+import {
+  Thermometer,
+  Wind,
+  Droplets,
+  Cloud,
+  MousePointer2,
+  Calendar,
+} from "lucide-react-native";
+import { waiters, dayForecast } from "../../constants/data";
 
 export function HomeWeather() {
   const TbilisiWeather = useSelector(
@@ -25,97 +34,138 @@ export function HomeWeather() {
   const isMetric = currentFormat.Speed === "kph";
 
   return (
-    <View className="relative w-full p-4  gap-3">
-      {/* TIME */}
+    <SafeAreaView
+      style={{ zIndex: 1, margin: 0, padding: 0, flex: 1 }}
+      className="flex-1 relative"
+    >
       <View className="absolute top-2 left-2">
         <GetCurrentTime />
       </View>
 
-      {/* LOCATION */}
-      <View className="items-center mt-6">
-        <Text className="text-[#15719f] text-xl font-bold">
-          {TbilisiWeather.location.name}
-        </Text>
+      <FlatList
+        renderItem={null}
+        data={[]}
+        keyExtractor={() => "main"}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          flexGrow: 1,
+          alignItems: "center",
+          // paddingVertical: 2,
+          paddingHorizontal: 20,
+        }}
+        ListHeaderComponent={() => (
+          <>
+            <View className="items-center">
+              <View className="flex-row items-center">
+                <AppText className="text-4xl font-light text-white">
+                  {TbilisiWeather.location.name}
+                </AppText>
+              </View>
+            </View>
+            {/* <View>{loading ?? <AppText>loading....</AppText>}</View> */}
+            <View className="items-center mt-2 leading-0">
+              <AppText className="font-light text-8xl text-white">
+                {Math.floor(TbilisiWeather.current.temp_c)}
+              </AppText>
+              <AppText className="text-2xl font-semibold text-cyan-300">
+                {TbilisiWeather.current.condition.text}
+              </AppText>
+              <AppText className="text-2xl text-white">{`H:${Math.floor(TbilisiWeather.current.temp_c)}° L:${Math.floor(TbilisiWeather.current.feelslike_c - 5)}°`}</AppText>
+            </View>
 
-        <Text className="text-[#15719f]">
-          Country: {TbilisiWeather.location.country}
-        </Text>
+            {/* HOURLY FORECAST */}
+            <View className="mt-6 rounded-xl py-2 bg-blue-600/70 w-full">
+              <AppText className="p-2 text-lg text-white">
+                Partly cloudy conditions expected around 19:00. The lowest feels
+                like temperature will be 5° around 23:00.
+              </AppText>
 
-        <Text className="text-[#15719f] mt-1">{currentWeekDay}</Text>
+              <View className="h-px bg-gray-100/20 w-full my-2" />
 
-        {/* ICON */}
-        <Image
-          source={{ uri: `https:${TbilisiWeather.current.condition.icon}` }}
-          style={{ width: 80, height: 80 }}
-          resizeMode="contain"
-        />
+              <FlatList
+                data={waiters}
+                horizontal
+                keyExtractor={(item) => item.hour.toString()}
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{ paddingHorizontal: 10, gap: 12 }}
+                renderItem={({ item, index }) => (
+                  <View className="items-center mx-2 rounded-xl">
+                    <AppText className="text-lg">
+                      {index === 0 ? "now" : `${item.hour}`}
+                    </AppText>
 
-        {/* TEMP */}
-        <Text className="text-5xl text-[#15719f] mt-2">
-          {isMetric
-            ? `${TbilisiWeather.current.temp_c}°C`
-            : `${TbilisiWeather.current.temp_f}°F`}
-        </Text>
+                    <Image
+                      source={item.icon}
+                      className="w-8 h-8 my-2"
+                      resizeMode="contain"
+                    />
 
-        <Text className="text-2xl text-[#3c91b8] text-center mt-2">
-          {TbilisiWeather.current.condition.text}
-        </Text>
-      </View>
+                    <AppText className="text-white text-2xl">
+                      {item.gradus}°
+                    </AppText>
+                  </View>
+                )}
+              />
+            </View>
 
-      {/* GRID */}
-      <View className="flex-row flex-wrap justify-between gap-3 mt-4">
-        {/* FEELS LIKE */}
-        <View className="w-[48%] bg-slate-500 p-3 rounded-xl">
-          <View className="flex-row items-center gap-2">
-            <Thermometer size={20} color="#a0d9f5" />
-            <Text className="text-[#a0d9f5]">Feels Like</Text>
-          </View>
+            {/* 10 DAY FORECAST */}
+            <View className="mt-6 rounded-xl p-4 bg-blue-600/70 ">
+              <View className="flex-row gap-2 items-center">
+                <Calendar size={20} color={"#ffffff"} />
+                <AppText className="text-white/50 font-semibold">
+                  10-DAY FORECAST
+                </AppText>
+              </View>
+              <View className="h-px bg-gray-100/20 w-full my-4" />
+              <FlatList
+                data={dayForecast}
+                keyExtractor={(item) => item.day}
+                scrollEnabled={false}
+                style={{ gap: 12 }}
+                renderItem={({ item, index }) => (
+                  <View>
+                    <View className="flex-row w-full justify-between items-center rounded-xl">
+                      <AppText className="text-white w-16  text-xl font-semibold">
+                        {index === 0
+                          ? item.day.charAt(0).toUpperCase() + item.day.slice(1)
+                          : item.day.slice(0, 3).toUpperCase()}
+                      </AppText>
 
-          <Text className="text-xl mt-2 text-white">
-            {isMetric
-              ? `${TbilisiWeather.current.feelslike_c}°C`
-              : `${TbilisiWeather.current.feelslike_f}°F`}
-          </Text>
-        </View>
+                      <Image
+                        source={item.icon}
+                        className="w-8 h-8"
+                        resizeMode="contain"
+                      />
 
-        {/* WIND */}
-        <View className="w-[48%] bg-slate-500 p-3 rounded-xl">
-          <View className="flex-row items-center gap-2">
-            <Wind size={20} color="#a0d9f5" />
-            <Text className="text-[#a0d9f5]">Wind</Text>
-          </View>
+                      <View className="flex-row w-1/2 items-center justify-end gap-2">
+                        <AppText className="text-blue-300 text-xl font-semibold">
+                          {item.min}°
+                        </AppText>
 
-          <Text className="text-xl mt-2 text-white">
-            {isMetric
-              ? `${TbilisiWeather.current.wind_kph} kph`
-              : `${TbilisiWeather.current.wind_mph} mph`}
-          </Text>
-        </View>
-
-        {/* HUMIDITY */}
-        <View className="w-[48%] bg-slate-500 p-3 rounded-xl">
-          <View className="flex-row items-center gap-2">
-            <Droplets size={20} color="#a0d9f5" />
-            <Text className="text-[#a0d9f5]">Humidity</Text>
-          </View>
-
-          <Text className="text-xl mt-2 text-white">
-            {TbilisiWeather.current.humidity}%
-          </Text>
-        </View>
-
-        {/* CLOUD */}
-        <View className="w-[48%] bg-slate-500 p-3 rounded-xl">
-          <View className="flex-row items-center gap-2">
-            <Cloud size={20} color="#a0d9f5" />
-            <Text className="text-[#a0d9f5]">Cloud</Text>
-          </View>
-
-          <Text className="text-xl mt-2 text-white">
-            {TbilisiWeather.current.cloud}%
-          </Text>
-        </View>
-      </View>
-    </View>
+                        <View className="h-1.5 w-2/3 bg-slate-900/10 rounded-full">
+                          <View
+                            className="h-1.5 bg-blue-400 rounded-full"
+                            style={{
+                              width: `${((item.max - item.min) / 40) * 100}%`,
+                              marginLeft: `${(item.min / 40) * 100}%`,
+                            }}
+                          />
+                        </View>
+                        <AppText className="text-white text-xl font-semibold">
+                          {item.max}°
+                        </AppText>
+                      </View>
+                    </View>
+                    {index !== dayForecast.length - 1 && (
+                      <View className="h-px bg-gray-100/20 w-full mt-4" />
+                    )}
+                  </View>
+                )}
+              />
+            </View>
+          </>
+        )}
+      />
+    </SafeAreaView>
   );
 }
