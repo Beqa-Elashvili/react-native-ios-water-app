@@ -12,7 +12,7 @@ export const getStartAndEndDate = (baseDate: string) => {
   const start = new Date(baseDate);
   const end = new Date(baseDate);
 
-  end.setDate(start.getDate() + 17);
+  end.setDate(start.getDate() + 9);
 
   return {
     start: start.toISOString().split("T")[0],
