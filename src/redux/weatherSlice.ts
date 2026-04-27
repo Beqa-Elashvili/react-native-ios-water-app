@@ -16,6 +16,7 @@ const Enam: FormatType[] = [
 const initialState: WeatherState = {
   TbilisiWeather: null,
   currentWeathers: [],
+
   currentVideo: "good",
   currentFormat: Enam[0],
   currentDay: new Date().toISOString(),
@@ -24,6 +25,8 @@ const initialState: WeatherState = {
   searchResult: [],
   itemsToShow: 8,
   loading: false,
+  weatherLoading: false,
+  daysLoading: false,
   currentTime: new Date().toISOString(),
 
   formattedStartDate: "",
@@ -158,10 +161,15 @@ const weatherSlice = createSlice({
     });
 
     // ---------------- 🔥 DAYS RESPONSE ----------------
+
     builder.addCase(fetchDaysWithRange.fulfilled, (state, action) => {
+      state.daysLoading = false;
       state.currentWeathers = action.payload.days;
       state.formattedStartDate = action.payload.start;
       state.formattedEndDate = action.payload.end;
+    });
+    builder.addCase(fetchDaysWithRange.rejected, (state) => {
+      state.daysLoading = false;
     });
   },
 });

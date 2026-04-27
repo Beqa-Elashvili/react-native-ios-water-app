@@ -41,17 +41,7 @@ export function DailyForecast() {
   });
 
   // ---------------- REFRESH RANGE (FIXED) ----------------
-  // const handleCorrectionDate = () => {
-  //   setRotate(!rotate);
-  //   setActiveIndex(0);
 
-  //   dispatch(
-  //     fetchDaysWithRange({
-  //       baseDate: currentDay,
-  //       unit: currentFormat.Speed === "kph" ? "metric" : "us",
-  //     }) as any,
-  //   );
-  // };
   useEffect(() => {
     dispatch(
       fetchDaysWithRange({
@@ -80,10 +70,10 @@ export function DailyForecast() {
   // }
 
   return (
-    <View className="mt-20 z-10 rounded-xl  p-4 bg-blue-600/70 ">
+    <View className="z-10 rounded-xl flex-1  p-4 bg-bgprimary ">
       <View className="flex-row gap-2 items-center">
-        <Calendar size={20} color={"#ffffff"} />
-        <AppText className="text-white/50 font-semibold">
+        <Calendar size={20} color="#94a3b8" />
+        <AppText className="text-secondary font-semibold">
           10-DAY FORECAST
         </AppText>
       </View>

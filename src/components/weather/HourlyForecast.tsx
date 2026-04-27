@@ -23,12 +23,16 @@ export function HourlyForecast() {
 
   const flatListRef = useRef<FlatList>(null);
 
-  const summary = `Currently it feels like ${Math.round(
-    TbilisiWeather.current.feelslike_c,
-  )}°C with ${TbilisiWeather.current.humidity}% humidity and light ${TbilisiWeather.current.wind_dir} winds at ${TbilisiWeather.current.wind_kph} kph. UV index is ${TbilisiWeather.current.uv} and visibility reaches ${TbilisiWeather.current.vis_km} km under clear conditions.`;
+  let summary = "";
+
+  if (TbilisiWeather !== null) {
+    summary = `Currently it feels like ${Math.round(
+      TbilisiWeather?.current?.feelslike_c,
+    )}°C with ${TbilisiWeather?.current?.humidity}% humidity and light ${TbilisiWeather.current.wind_dir} winds at ${TbilisiWeather.current.wind_kph} kph. UV index is ${TbilisiWeather.current.uv} and visibility reaches ${TbilisiWeather.current.vis_km} km under clear conditions.`;
+  }
 
   return (
-    <View className="mt-6 z-10 rounded-xl py-2 bg-blue-600/50 w-full">
+    <View className="z-10 rounded-xl py-2 bg-bgprimary w-full">
       <AppText className="p-2 text-lg text-white">{summary}</AppText>
       <View className="h-px mx-2 bg-blue-800/50  my-2" />
       <FlatList

@@ -25,6 +25,8 @@ export const selectHourlyForecast = (state: RootState) =>
 
 // ---------------- UI STATE ----------------
 export const selectLoading = (state: RootState) => state.weather.loading;
+export const daysLoading = (state: RootState) => state.weather.daysLoading;
+
 
 export const selectCurrentFormat = (state: RootState) =>
   state.weather.currentFormat;

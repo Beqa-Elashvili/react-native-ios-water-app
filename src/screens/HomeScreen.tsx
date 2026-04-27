@@ -15,18 +15,23 @@ import {
   selectHourlyForecast,
   selectForecastDays,
   selectLoading,
+  daysLoading,
 } from "../redux/weatherSelector";
 
 import { AppDispatch, RootState } from "../redux/store";
 import { HomeWeather } from "../components/weather/HomeWeather";
 import { HourlyForecast } from "../components/weather/HourlyForecast";
 import { DailyForecast } from "../components/weather/DailyForecast";
+import { MapContent } from "../components/MapContent";
+import { WindCard } from "../components/WindCard";
+import { SuggestCard } from "../components/suggestCard";
 
 export default function HomeScreen() {
   const dispatch = useDispatch<AppDispatch>();
 
   const weather = useSelector(selectTbilisiWeather);
   const loading = useSelector(selectLoading);
+  const dayLoading = useSelector(daysLoading);
 
   useEffect(() => {
     dispatch(fetchTbilisiWeather());
@@ -40,6 +45,10 @@ export default function HomeScreen() {
       player.play();
     },
   );
+
+  if (loading || dayLoading) {
+    return <View className="bg-blue-700 h-screen"></View>;
+  }
 
   return (
     <SafeAreaView className="flex-1 relative">
@@ -61,19 +70,27 @@ export default function HomeScreen() {
         }}
         pointerEvents="none"
       />
-      <ScrollView
+      <FlatList
+        data={[{ key: "content" }]}
+        keyExtractor={(item) => item.key}
+        showsVerticalScrollIndicator={false}
         contentContainerStyle={{
           alignItems: "center",
+          width: "100%",
           paddingHorizontal: 12,
-          paddingVertical: 0,
-          paddingBottom: 40, // important so bottom isn't cut off
+          paddingBottom: 40,
         }}
-        showsVerticalScrollIndicator={false}
-      >
-        <HomeWeather />
-        <HourlyForecast />
-        <DailyForecast />
-      </ScrollView>
+        renderItem={() => (
+          <View style={{ alignContent: "center", gap: 20 }}>
+            <HomeWeather />
+            <HourlyForecast />
+            <DailyForecast />
+            {/* <MapContent /> */}
+            <SuggestCard />
+            <WindCard />
+          </View>
+        )}
+      />
     </SafeAreaView>
   );
 }

@@ -38,7 +38,7 @@ export function HomeWeather() {
   return (
     <SafeAreaView
       style={{ zIndex: 1, margin: 0, padding: 0, flex: 1 }}
-      className="relative w-full" 
+      className="relative w-full"
     >
       <View className="absolute top-2 left-2">
         <GetCurrentTime />
@@ -51,7 +51,6 @@ export function HomeWeather() {
           </AppText>
         </View>
       </View>
-      {/* <View>{loading ?? <AppText>loading....</AppText>}</View> */}
       <View className="items-center mb-14 mt-2 leading-0">
         <AppText className="font-light text-8xl text-white">
           {Math.floor(TbilisiWeather.current.temp_c)}

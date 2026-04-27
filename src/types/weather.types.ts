@@ -23,6 +23,8 @@ export type WeatherState = {
   itemsToShow: number;
 
   loading: boolean;
+  weatherLoading: boolean; // 👈 NEW
+  daysLoading: boolean; // 👈 optional but recommended
 
   currentTime: string;
 

@@ -8,8 +8,9 @@ module.exports = {
         DEFAULT: "#ffffff",
       },
       colors: {
+        bgprimary: "rgba(37, 99, 235, 0.7)",
         primary: "#3B82F6",
-        secondary: "#FBBF24",
+        secondary: "rgb(255 255 255 / 0.5)",
       },
     },
   },
